@@ -229,8 +229,8 @@ class SkipDuplicateActions {
                 iterSha = ((_a = commit.parents) === null || _a === void 0 ? void 0 : _a.length) ? (_b = commit.parents[0]) === null || _b === void 0 ? void 0 : _b.sha : null;
                 const changedFiles = commit.files
                     ? commit.files
-                        .map(file => file.filename)
-                        .filter(file => typeof file === 'string')
+                        .flatMap(file => [file.filename, file.previous_filename])
+                        .filter((file) => typeof file === 'string')
                     : [];
                 allChangedFiles.push({
                     sha: commit.sha,
@@ -444,7 +444,7 @@ function exitSuccess(args) {
             summary.push('<tr>', '<td>Changed Files</td>', `<td>${changedFiles}</td>`, '</tr>');
         }
         summary.push('</table>');
-        const skipSummary = core.getBooleanInput("skip_summary");
+        const skipSummary = core.getBooleanInput('skip_summary');
         if (!skipSummary) {
             yield core.summary.addRaw(summary.join('')).write();
         }
